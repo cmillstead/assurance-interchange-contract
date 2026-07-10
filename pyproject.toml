@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "assurance-interchange-contract"
+version = "0.1.0"
+description = "Contract-only conformance tools for independent assurance products"
+requires-python = ">=3.11"
+dependencies = [
+  "jsonschema>=4.23,<5",
+  "referencing>=0.35,<1",
+  "rfc8785>=0.1.4,<1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9", "ruff>=0.12,<1"]
+
+[project.scripts]
+aic = "assurance_interchange.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assurance_interchange"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

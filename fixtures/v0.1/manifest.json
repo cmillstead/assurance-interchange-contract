@@ -1,0 +1,22 @@
+{
+  "fixture_manifest_version": "0.1",
+  "cases": [
+    {"path": "valid/artifact-ref.json", "schema": "artifact-ref", "valid": true},
+    {"path": "valid/typed-reference.json", "schema": "typed-reference", "valid": true},
+    {"path": "valid/assurance-envelope.json", "schema": "assurance-envelope", "valid": true},
+    {"path": "valid/capability-assessment.json", "schema": "capability-assessment", "valid": true},
+    {"path": "valid/capability-receipt.json", "schema": "capability-receipt", "valid": true},
+    {"path": "valid/assurance-receipt-header.json", "schema": "assurance-receipt-header", "valid": true},
+    {"path": "valid/attestation.json", "schema": "attestation", "valid": true},
+    {"path": "valid/conversion-receipt.json", "schema": "conversion-receipt", "valid": true},
+    {"path": "adoptions/tracelens.json", "schema": "adoption-profile", "valid": true},
+    {"path": "adoptions/architecture-genome.json", "schema": "adoption-profile", "valid": true},
+    {"path": "adoptions/agent-lifespan-lab.json", "schema": "adoption-profile", "valid": true},
+    {"path": "adoptions/incident-to-policy-governor.json", "schema": "adoption-profile", "valid": true},
+    {"path": "invalid/bad-uri-artifact-ref.json", "schema": "artifact-ref", "valid": false, "expected_error": "is not a 'uri'"},
+    {"path": "invalid/declared-only-as-complete.json", "schema": "capability-receipt", "valid": false, "expected_error": "declared assurance cannot satisfy a COMPLETE result"},
+    {"path": "invalid/embedded-key-trusted.json", "schema": "attestation", "valid": false, "expected_error": "'trusted' was unexpected"},
+    {"path": "invalid/non-rfc3339-timestamp.json", "schema": "assurance-envelope", "valid": false, "expected_error": "is not a 'date-time'"},
+    {"path": "invalid/receipt-scope-substitution.json", "schema": "assurance-receipt-header", "valid": false, "expected_error": "certified subject and receipt scopes differ"}
+  ]
+}

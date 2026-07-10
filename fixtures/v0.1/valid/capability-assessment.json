@@ -1,0 +1,10 @@
+{
+  "capability_uri": "urn:tracelens:capability:full-state-restore:v1",
+  "semantics_version": "1",
+  "required_assurance": "VERIFIED",
+  "availability": "SUPPORTED",
+  "assurance": "VERIFIED",
+  "coverage": "COMPLETE",
+  "evidence_refs": [],
+  "limitations": []
+}

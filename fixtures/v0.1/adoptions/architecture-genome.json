@@ -1,0 +1,16 @@
+{
+  "profile_version": "0.1",
+  "participant_uri": "urn:architecture-genome",
+  "contract": {"uri": "urn:aic:contract:v0.1", "version": "0.1", "digest_profile": "sha256-raw-bytes-v1", "digest": "0e978e274e4a391501579b6c19524d0c2cd07758430814af4817654329b7c94c"},
+  "semantic_authority": ["urn:architecture-genome:artifact:genome-snapshot:v1", "urn:architecture-genome:receipt:genome:v1", "urn:architecture-genome:artifact:pattern-contract:v1"],
+  "produces": [
+    {"kind_uri": "urn:architecture-genome:artifact:genome-snapshot:v1", "schema_uri": "urn:architecture-genome:schema:core:v0.1", "status": "IMPLEMENTED"},
+    {"kind_uri": "urn:architecture-genome:receipt:genome:v1", "schema_uri": "urn:architecture-genome:schema:receipt:v0.1", "status": "IMPLEMENTED"}
+  ],
+  "accepts_receipts": [
+    {"profile_uri": "urn:tracelens:receipt:replay:v1", "purpose": "bind runtime phenotype evidence without replacing TraceLens provenance", "minimum_assurance": "EXERCISED", "required": false}
+  ],
+  "trust_policy": {"consumer_configured_roots": true, "embedded_key_is_trust_root": false, "purpose_and_scope_required": true},
+  "conformance": {"suite_version": "0.1", "status": "PASS", "command": "uv run python scripts/verify_aic_conformance.py"},
+  "independence": {"requires_network_kernel": false, "requires_shared_database": false, "runs_without_other_participants": true}
+}

@@ -1,0 +1,17 @@
+{
+  "profile_version": "0.1",
+  "participant_uri": "urn:agent-lifespan-lab",
+  "contract": {"uri": "urn:aic:contract:v0.1", "version": "0.1", "digest_profile": "sha256-raw-bytes-v1", "digest": "0e978e274e4a391501579b6c19524d0c2cd07758430814af4817654329b7c94c"},
+  "semantic_authority": ["urn:agent-lifespan-lab:artifact:study-result:v1", "urn:agent-lifespan-lab:receipt:lifespan:v1", "urn:agent-lifespan-lab:artifact:aging-card:v1"],
+  "produces": [
+    {"kind_uri": "urn:agent-lifespan-lab:artifact:study-result:v1", "schema_uri": "urn:agent-lifespan-lab:schema:study-result:v1", "status": "SPECIFIED"},
+    {"kind_uri": "urn:agent-lifespan-lab:receipt:lifespan:v1", "schema_uri": "urn:agent-lifespan-lab:schema:lifespan-receipt:v1", "status": "SPECIFIED"}
+  ],
+  "accepts_receipts": [
+    {"profile_uri": "urn:tracelens:receipt:replay:v1", "purpose": "admit effect-safe episode replay evidence", "minimum_assurance": "VERIFIED", "required": false},
+    {"profile_uri": "urn:architecture-genome:receipt:genome:v1", "purpose": "pin architecture context for longitudinal studies", "minimum_assurance": "EXERCISED", "required": false}
+  ],
+  "trust_policy": {"consumer_configured_roots": true, "embedded_key_is_trust_root": false, "purpose_and_scope_required": true},
+  "conformance": {"suite_version": "0.1", "status": "PASS", "command": "aic conformance --adoption ASSURANCE_ADOPTION.json"},
+  "independence": {"requires_network_kernel": false, "requires_shared_database": false, "runs_without_other_participants": true}
+}

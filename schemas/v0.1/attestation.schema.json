@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/attestation.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["attestation_version", "subject_digest", "purpose_uri", "issuer_ref", "signer_key_id", "trust_domain", "signature_profile", "signed_at", "certificate_chain_refs", "limitations", "signature"],
+  "properties": {
+    "attestation_version": {"const": "0.1"},
+    "subject_digest": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/digest"},
+    "purpose_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+    "issuer_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "signer_key_id": {"type": "string", "minLength": 1},
+    "trust_domain": {"type": "string", "minLength": 1},
+    "signature_profile": {"type": "string", "minLength": 1},
+    "signed_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "certificate_chain_refs": {"type": "array", "items": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"}},
+    "limitations": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "signature": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "envelope_version": "0.1",
+  "kind_uri": "urn:aic:envelope:artifact:v1",
+  "schema_ref": {"uri": "urn:example:schema:envelope:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  "subject_scope_ref": {"authority_uri": "urn:example:authority", "scope_type_uri": "urn:example:scope:project", "schema_ref": {"uri": "urn:example:schema:scope:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+  "producer": {"product_uri": "urn:example:product", "product_version": "1.0.0"},
+  "payload_ref": {"ref_version": "0.1", "authority_uri": "urn:example:authority", "kind_uri": "urn:example:artifact:result", "native_id": "result-1", "artifact_revision": "7", "schema": {"uri": "urn:example:schema:result:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"}, "content": {"digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "digest_profile": "sha256-raw-bytes-v1", "media_type": "application/json", "size_bytes": 42}, "scope_ref": {"authority_uri": "urn:example:authority", "scope_type_uri": "urn:example:scope:project", "schema_ref": {"uri": "urn:example:schema:scope:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "scope_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}},
+  "references": [],
+  "classification": "INTERNAL",
+  "redaction_and_omission_markers": [],
+  "created_at": "2026-07-10 00:00:00+00:00"
+}

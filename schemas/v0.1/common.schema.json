@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/common.schema.json",
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "uri": {"type": "string", "format": "uri", "minLength": 3},
+    "schemaRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uri", "version", "digest_profile", "digest"],
+      "properties": {
+        "uri": {"$ref": "#/$defs/uri"},
+        "version": {"type": "string", "minLength": 1},
+        "digest_profile": {"type": "string", "minLength": 1},
+        "digest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "scopeRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authority_uri", "scope_type_uri", "schema_ref", "scope_digest"],
+      "properties": {
+        "authority_uri": {"$ref": "#/$defs/uri"},
+        "scope_type_uri": {"$ref": "#/$defs/uri"},
+        "schema_ref": {"$ref": "#/$defs/schemaRef"},
+        "scope_digest": {"$ref": "#/$defs/digest"},
+        "parent_scope_ref": {"$ref": "#/$defs/scopeRef"}
+      }
+    },
+    "contentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest", "digest_profile", "media_type"],
+      "properties": {
+        "digest": {"$ref": "#/$defs/digest"},
+        "digest_profile": {"type": "string", "minLength": 1},
+        "media_type": {"type": "string", "minLength": 3},
+        "size_bytes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "artifactRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref_version", "authority_uri", "kind_uri", "schema", "content", "scope_ref"],
+      "properties": {
+        "ref_version": {"const": "0.1"},
+        "authority_uri": {"$ref": "#/$defs/uri"},
+        "kind_uri": {"$ref": "#/$defs/uri"},
+        "native_id": {"type": "string", "minLength": 1},
+        "artifact_revision": {"type": "string", "minLength": 1},
+        "schema": {"$ref": "#/$defs/schemaRef"},
+        "content": {"$ref": "#/$defs/contentRef"},
+        "scope_ref": {"$ref": "#/$defs/scopeRef"}
+      }
+    },
+    "producerRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product_uri", "product_version"],
+      "properties": {
+        "product_uri": {"$ref": "#/$defs/uri"},
+        "product_version": {"type": "string", "minLength": 1},
+        "instance_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "typedReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relation_uri", "target_ref", "requirement", "resolution", "retention", "limitations"],
+      "properties": {
+        "relation_uri": {"$ref": "#/$defs/uri"},
+        "target_ref": {"$ref": "#/$defs/artifactRef"},
+        "requirement": {"enum": ["REQUIRED", "ADVISORY"]},
+        "resolution": {"enum": ["EXACT", "LOGICAL"]},
+        "retention": {"enum": ["ROOT", "NON_ROOT"]},
+        "limitations": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    }
+  }
+}

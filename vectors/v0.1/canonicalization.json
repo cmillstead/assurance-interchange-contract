@@ -1,0 +1,12 @@
+{
+  "profile": "aic-rfc8785-sha256-v1",
+  "vectors": [
+    {"name": "map-order", "domain": "envelope", "value": {"z": 1, "a": 2}, "canonical_utf8": "{\"a\":2,\"z\":1}", "digest": "9135ed883d4cced1983bc340986a21da26331dc798fc673050ee9f27aa5f8c56"},
+    {"name": "unicode", "domain": "receipt", "value": {"text": "Ångström 😀"}, "canonical_utf8": "{\"text\":\"Ångström 😀\"}", "digest": "6d754f45c81f7bfdc4ec8b397375403940b95e7229f1ab40ce1236f6d13d5104"},
+    {"name": "numeric-minimum", "domain": "scope", "value": {"min": -9007199254740991, "fraction": 0.125, "zero": 0}, "canonical_utf8": "{\"fraction\":0.125,\"min\":-9007199254740991,\"zero\":0}", "digest": "eb861f186769c19afa081d9c000ead99ea3e528e8e41d1d857fbcacf987f6ecc"},
+    {"name": "numeric-maximum", "domain": "scope", "value": {"max": 9007199254740991}, "canonical_utf8": "{\"max\":9007199254740991}", "digest": "35f0a60c5d839ff54c8b80bf9983b8ca7544cdcd2ed5e4a74cf133505f4385a3"},
+    {"name": "timestamp", "domain": "attestation", "value": {"observed_at": "2026-07-10T00:00:00Z"}, "canonical_utf8": "{\"observed_at\":\"2026-07-10T00:00:00Z\"}", "digest": "315180317f73df94581d70ddf1545976b44b54acad549fa1a4e1b401948991d5"},
+    {"name": "explicit-null", "domain": "conversion", "value": {"present": null}, "canonical_utf8": "{\"present\":null}", "digest": "bb01c30bd8d35cd4eacee940db07b46056f6f2c20c84857040b1a4417d5dcbdc"},
+    {"name": "absent", "domain": "conversion", "value": {}, "canonical_utf8": "{}", "digest": "427d94c76934664809f0f026000bd5c04755a2473f05420aeffd6dd309108670"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/assurance-receipt-header.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["receipt_header_version", "receipt_profile_uri", "certified_subject_ref", "scope_ref", "operation_request_digest", "operation_result_ref", "outcome", "omissions", "limitations", "producer_ref"],
+  "properties": {
+    "receipt_header_version": {"const": "0.1"},
+    "receipt_profile_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+    "certified_subject_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "scope_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/scopeRef"},
+    "operation_request_digest": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/digest"},
+    "operation_result_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "outcome": {"enum": ["SUCCEEDED", "PARTIAL", "FAILED", "DENIED"]},
+    "claim_root_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "capability_receipt_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "coverage_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "omissions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "limitations": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "producer_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/producerRef"}
+  }
+}

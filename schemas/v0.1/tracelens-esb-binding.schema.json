@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/tracelens-esb-binding.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["binding_version", "artifact_ref", "native_verification", "wrapped_without_mutation"],
+  "properties": {
+    "binding_version": {"const": "0.1"},
+    "artifact_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "native_verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["verifier_uri", "bundle_version", "trace_id", "manifest_digest_profile", "manifest_digest", "signature_valid", "content_index_valid", "ttl_valid"],
+      "properties": {
+        "verifier_uri": {"const": "urn:tracelens:verifier:esb:v1"},
+        "bundle_version": {"type": "string", "minLength": 1},
+        "trace_id": {"type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"},
+        "manifest_digest_profile": {"const": "sha256-rfc8785-json-v1"},
+        "manifest_digest": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/digest"},
+        "signature_valid": {"const": true}, "content_index_valid": {"const": true}, "ttl_valid": {"const": true}
+      }
+    },
+    "wrapped_without_mutation": {"const": true}
+  }
+}

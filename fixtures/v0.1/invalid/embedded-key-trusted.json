@@ -1,0 +1,9 @@
+{
+  "attestation_version": "0.1",
+  "subject_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "purpose_uri": "urn:aic:purpose:integrity:v1",
+  "issuer_ref": {"ref_version": "0.1", "authority_uri": "urn:example:authority", "kind_uri": "urn:example:artifact:issuer", "schema": {"uri": "urn:example:schema:issuer:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}, "content": {"digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "digest_profile": "sha256-raw-bytes-v1", "media_type": "application/json"}, "scope_ref": {"authority_uri": "urn:example:authority", "scope_type_uri": "urn:example:scope:project", "schema_ref": {"uri": "urn:example:schema:scope:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"}, "scope_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"}},
+  "signer_key_id": "self",
+  "trust_domain": "self", "signature_profile": "ed25519-v1", "signed_at": "2026-07-10T00:00:00Z",
+  "certificate_chain_refs": [], "limitations": [], "signature": "x", "trusted": true
+}

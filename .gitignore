@@ -1,0 +1,7 @@
+.DS_Store
+.venv/
+.venv-stale/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

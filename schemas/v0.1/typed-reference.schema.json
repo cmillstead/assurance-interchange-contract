@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/typed-reference.schema.json",
+  "$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/typedReference"
+}

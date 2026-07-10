@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/tracelens-project-environment-scope.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_project", "source_env"],
+  "properties": {
+    "source_project": {"type": "string", "minLength": 1},
+    "source_env": {"type": "string", "minLength": 1}
+  }
+}

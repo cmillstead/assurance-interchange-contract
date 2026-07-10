@@ -1,0 +1,19 @@
+{
+  "profile_version": "0.1",
+  "participant_uri": "urn:incident-to-policy-governor",
+  "contract": {"uri": "urn:aic:contract:v0.1", "version": "0.1", "digest_profile": "sha256-raw-bytes-v1", "digest": "0e978e274e4a391501579b6c19524d0c2cd07758430814af4817654329b7c94c"},
+  "semantic_authority": ["urn:incident-to-policy-governor:artifact:incident-pack:v1", "urn:incident-to-policy-governor:artifact:policy-bundle:v1", "urn:incident-to-policy-governor:receipt:promotion:v1", "urn:incident-to-policy-governor:receipt:realization:v1"],
+  "produces": [
+    {"kind_uri": "urn:incident-to-policy-governor:artifact:policy-bundle:v1", "schema_uri": "urn:incident-to-policy-governor:schema:policy-bundle:v1", "status": "SPECIFIED"},
+    {"kind_uri": "urn:incident-to-policy-governor:receipt:promotion:v1", "schema_uri": "urn:incident-to-policy-governor:schema:promotion-receipt:v1", "status": "SPECIFIED"},
+    {"kind_uri": "urn:incident-to-policy-governor:receipt:realization:v1", "schema_uri": "urn:incident-to-policy-governor:schema:realization-receipt:v1", "status": "SPECIFIED"}
+  ],
+  "accepts_receipts": [
+    {"profile_uri": "urn:tracelens:receipt:replay:v1", "purpose": "qualify replay and containment evidence", "minimum_assurance": "VERIFIED", "required": false},
+    {"profile_uri": "urn:architecture-genome:receipt:genome:v1", "purpose": "bind candidate applicability to an architecture evidence cut", "minimum_assurance": "VERIFIED", "required": false},
+    {"profile_uri": "urn:agent-lifespan-lab:receipt:lifespan:v1", "purpose": "qualify longitudinal durability evidence", "minimum_assurance": "VERIFIED", "required": false}
+  ],
+  "trust_policy": {"consumer_configured_roots": true, "embedded_key_is_trust_root": false, "purpose_and_scope_required": true},
+  "conformance": {"suite_version": "0.1", "status": "PASS", "command": "aic conformance --adoption ASSURANCE_ADOPTION.json"},
+  "independence": {"requires_network_kernel": false, "requires_shared_database": false, "runs_without_other_participants": true}
+}

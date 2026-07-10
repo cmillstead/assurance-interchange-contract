@@ -1,0 +1,9 @@
+{
+  "profile": "aic-receipt-admission-v0.1",
+  "cases": [
+    {"consumer_uri": "urn:architecture-genome", "receipt_profile_uri": "urn:tracelens:receipt:replay:v1", "admitted": true},
+    {"consumer_uri": "urn:architecture-genome", "receipt_profile_uri": "urn:incident-to-policy-governor:receipt:promotion:v1", "admitted": false},
+    {"consumer_uri": "urn:incident-to-policy-governor", "receipt_profile_uri": "urn:architecture-genome:receipt:genome:v1", "admitted": true},
+    {"consumer_uri": "urn:tracelens", "receipt_profile_uri": "urn:architecture-genome:receipt:genome:v1", "admitted": false}
+  ]
+}

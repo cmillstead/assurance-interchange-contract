@@ -1,0 +1,5 @@
+{
+  "relation_uri": "urn:aic:relation:supports:v1",
+  "target_ref": {"ref_version": "0.1", "authority_uri": "urn:example:authority", "kind_uri": "urn:example:artifact:evidence", "schema": {"uri": "urn:example:schema:evidence:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}, "content": {"digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "digest_profile": "sha256-raw-bytes-v1", "media_type": "application/json"}, "scope_ref": {"authority_uri": "urn:example:authority", "scope_type_uri": "urn:example:scope:project", "schema_ref": {"uri": "urn:example:schema:scope:v1", "version": "1", "digest_profile": "sha256-raw-bytes-v1", "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}, "scope_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"}},
+  "requirement": "REQUIRED", "resolution": "EXACT", "retention": "ROOT", "limitations": []
+}

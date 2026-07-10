@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/assurance-envelope.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["envelope_version", "kind_uri", "schema_ref", "subject_scope_ref", "producer", "payload_ref", "references", "classification", "redaction_and_omission_markers", "created_at"],
+  "properties": {
+    "envelope_version": {"const": "0.1"},
+    "kind_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+    "schema_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/schemaRef"},
+    "subject_scope_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/scopeRef"},
+    "producer": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/producerRef"},
+    "payload_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "references": {"type": "array", "maxItems": 1024, "items": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/typedReference"}},
+    "classification": {"enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"]},
+    "redaction_and_omission_markers": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

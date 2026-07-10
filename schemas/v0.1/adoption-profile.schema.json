@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/adoption-profile.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["profile_version", "participant_uri", "contract", "semantic_authority", "produces", "accepts_receipts", "trust_policy", "conformance", "independence"],
+  "properties": {
+    "profile_version": {"const": "0.1"},
+    "participant_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+    "contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["uri", "version", "digest_profile", "digest"],
+      "properties": {
+        "uri": {"const": "urn:aic:contract:v0.1"}, "version": {"const": "0.1"},
+        "digest_profile": {"const": "sha256-raw-bytes-v1"},
+        "digest": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/digest"}
+      }
+    },
+    "semantic_authority": {"type": "array", "minItems": 1, "items": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"}, "uniqueItems": true},
+    "produces": {"type": "array", "items": {"$ref": "#/$defs/artifactProfile"}},
+    "accepts_receipts": {"type": "array", "items": {"$ref": "#/$defs/receiptAcceptance"}},
+    "trust_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["consumer_configured_roots", "embedded_key_is_trust_root", "purpose_and_scope_required"],
+      "properties": {
+        "consumer_configured_roots": {"const": true},
+        "embedded_key_is_trust_root": {"const": false},
+        "purpose_and_scope_required": {"const": true}
+      }
+    },
+    "conformance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["suite_version", "status", "command"],
+      "properties": {
+        "suite_version": {"const": "0.1"},
+        "status": {"description": "PASS means the named executable K0 suite/corpus passed; it does not mean the broader Phase 0 completion gate passed.", "enum": ["PASS", "SPECIFIED", "NOT_RUN"]},
+        "command": {"type": "string", "minLength": 1}
+      }
+    },
+    "independence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requires_network_kernel", "requires_shared_database", "runs_without_other_participants"],
+      "properties": {
+        "requires_network_kernel": {"const": false},
+        "requires_shared_database": {"const": false},
+        "runs_without_other_participants": {"const": true}
+      }
+    }
+  },
+  "$defs": {
+    "artifactProfile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind_uri", "schema_uri", "status"],
+      "properties": {
+        "kind_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+        "schema_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+        "status": {"enum": ["IMPLEMENTED", "SPECIFIED"]}
+      }
+    },
+    "receiptAcceptance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile_uri", "purpose", "minimum_assurance", "required"],
+      "properties": {
+        "profile_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+        "purpose": {"type": "string", "minLength": 1},
+        "minimum_assurance": {"enum": ["DECLARED", "EXERCISED", "VERIFIED"]},
+        "required": {"type": "boolean"}
+      }
+    }
+  }
+}

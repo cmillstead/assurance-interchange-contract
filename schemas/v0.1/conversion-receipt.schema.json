@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assurance-interchange.dev/schema/v0.1/conversion-receipt.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["receipt_version", "source_ref", "result_ref", "adapter_ref", "conversion_profile_uri", "lossiness", "preserved_claims", "dropped_claims", "limitations"],
+  "properties": {
+    "receipt_version": {"const": "0.1"},
+    "source_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "result_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "adapter_ref": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/artifactRef"},
+    "conversion_profile_uri": {"$ref": "https://assurance-interchange.dev/schema/v0.1/common.schema.json#/$defs/uri"},
+    "lossiness": {"enum": ["LOSSLESS", "LOSSY", "UNKNOWN"]},
+    "preserved_claims": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "dropped_claims": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "limitations": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}
